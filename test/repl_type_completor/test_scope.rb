@@ -105,5 +105,17 @@ module TestReplTypeCompletor
       scope.update breakable_scope
       assert_type [A, B], scope['a']
     end
+
+    def test_table_module_constants_nested_scope
+      mod = Module.new
+      scope = ReplTypeCompletor::Scope.new base_scope
+      scope.set_const(Object, ['OUTER_CONST'], A)
+      scope.set_const(mod, ['MOD_CONST'], B)
+      sub_scope = ReplTypeCompletor::Scope.new scope
+      sub_scope.set_const(mod, ['INNER_MOD_CONST'], C)
+
+      assert_equal %w[INNER_MOD_CONST MOD_CONST], sub_scope.table_module_constants(mod).sort
+      assert_equal %w[OUTER_CONST], sub_scope.table_module_constants(Object).sort
+    end
   end
 end

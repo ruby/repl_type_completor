@@ -387,5 +387,10 @@ module TestReplTypeCompletor
     def test_info
       assert_equal "ReplTypeCompletor: #{ReplTypeCompletor::VERSION}, #{ReplTypeCompletor::Prism}: #{ReplTypeCompletor::Prism::VERSION}, RBS: #{RBS::VERSION}", ReplTypeCompletor.info
     end
+
+    def test_module_constant_completion_in_nested_scope
+      assert_completion('OUTER_CONST = 1; if true; String::OUTER', exclude: '_CONST')
+      assert_completion('class String; MY_STR_CONST = 1; end; if true; String::MY_STR', include: '_CONST')
+    end
   end
 end

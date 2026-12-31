@@ -269,7 +269,7 @@ module ReplTypeCompletor
     def table_module_constants(mod)
       prefix = "#{mod.__id__}::"
       constants = @table.keys.select { _1.start_with? prefix }.map { _1.delete_prefix(prefix).split('::').first }
-      constants |= @parent.table_constants if @parent.mutable?
+      constants |= @parent.table_module_constants(mod) if @parent.mutable?
       constants
     end
 
